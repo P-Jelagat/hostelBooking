@@ -30,6 +30,12 @@ const transactionSchema = new mongoose.Schema({
         unique: true
     },
 
+    // Daraja payment details
+    checkoutRequestId: String,
+    merchantRequestId: String,
+    mpesaReceiptNumber: String,
+    resultDescription: String,
+
     status: {
         type: String,
         enum: ["pending", "successful", "failed"],

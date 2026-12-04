@@ -18,6 +18,7 @@ function Booking() {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [message, setMessage] = useState("");
+    const [darajaLoading, setDarajaLoading] = useState(false);
 
     if (!hostel || !selectedBed) {
         return <p>No bed selected. Please return to the dashboard.</p>;
@@ -25,6 +26,7 @@ function Booking() {
 
     const amount = Number(hostel.price);
 
+    // SIMULATED PAYMENT
     const initiatePayment = async (e) => {
         e.preventDefault();
 
@@ -72,6 +74,41 @@ function Booking() {
             setMessage(error.response?.data?.message || "Payment failed.");
         } finally {
             setLoading(false);
+        }
+    };
+
+    // REAL DARAJA SANDBOX REQUEST
+    const handleDarajaPayment = async () => {
+        if (!phone.trim()) {
+            setMessage("Please enter your M-Pesa phone number.");
+            return;
+        }
+
+        try {
+            setDarajaLoading(true);
+            setMessage("");
+
+            const response = await API.post("/transactions/daraja/initiate", {
+                hostelId: hostel._id,
+                roomId: selectedBed.roomId,
+                bedId: selectedBed.bedId,
+                phoneNumber: phone
+            });
+
+            setMessage(
+                response.data.message + " Reference: " +
+                response.data.transaction.transactionReference
+            );
+
+        } catch (error) {
+            console.error("Daraja error:", error.response?.data || error);
+
+            setMessage(
+                error.response?.data?.message ||
+                "Unable to initiate Daraja payment."
+            );
+        } finally {
+            setDarajaLoading(false);
         }
     };
 
@@ -126,23 +163,35 @@ function Booking() {
 
                                 <h2>Pay with M-Pesa</h2>
 
-                                <p>Enter the phone number to receive your payment request.</p>
+                                <p>
+                                    Enter the phone number to receive your payment request.
+                                </p>
 
-                                <form onSubmit={initiatePayment}>
-                                    <label>Phone number</label>
+                                <label>Phone number</label>
 
-                                    <input
-                                        type="tel"
-                                        placeholder="0712345678"
-                                        value={phone}
-                                        onChange={(e) => setPhone(e.target.value)}
-                                        required
-                                    />
+                                <input
+                                    type="tel"
+                                    placeholder="0712345678"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    required
+                                />
 
-                                    <button className="payment-button" disabled={loading}>
-                                        {loading ? "Sending request..." : "Send STK Push"}
-                                    </button>
-                                </form>
+                                <button
+                                    className="payment-button"
+                                    onClick={initiatePayment}
+                                    disabled={loading || darajaLoading}
+                                >
+                                    {loading ? "Sending request..." : "Simulate Payment"}
+                                </button>
+
+                                <button
+                                    className="payment-button daraja-button"
+                                    onClick={handleDarajaPayment}
+                                    disabled={darajaLoading || loading}
+                                >
+                                    {darajaLoading ? "Connecting to Daraja..." : "Pay with Daraja"}
+                                </button>
                             </>
                         )}
 
@@ -154,8 +203,7 @@ function Booking() {
                                 <h2>Enter M-Pesa PIN</h2>
 
                                 <p>
-                                    Enter your PIN to complete payment to
-                                    HOSTELHUB.
+                                    Enter your PIN to complete payment to HOSTELHUB.
                                 </p>
 
                                 <h2>KES {amount.toLocaleString()}</h2>
@@ -214,7 +262,7 @@ function Booking() {
                 </div>
 
                 <p className="booking-disclaimer">
-                    HostelHub M-Pesa demonstration. No actual money is transferred.
+                    HostelHub payment demonstration.
                 </p>
 
             </div>

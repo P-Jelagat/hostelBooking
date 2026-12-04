@@ -9,7 +9,16 @@ import Transaction from "../models/Transaction.js";
 
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 
+import {
+    initiateDarajaPayment,
+    darajaCallback
+} from "../controllers/darajaController.js";
+
 const router = express.Router();
+
+router.post("/daraja/initiate", protect, initiateDarajaPayment);
+
+router.post("/daraja/callback", darajaCallback);
 
 // Student payment endpoints
 router.post("/initiate", protect, initiatePayment);
@@ -31,5 +40,6 @@ router.get("/", protect, adminOnly, async (req, res) => {
         });
     }
 });
+
 
 export default router;
