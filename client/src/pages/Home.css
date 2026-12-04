@@ -1,0 +1,403 @@
+/* NAVIGATION */
+
+.navbar {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eae6dd;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: #a85d43;
+    color: white;
+    border-radius: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 14px;
+}
+
+.nav-links a,
+.login-link {
+    color: #625e57;
+}
+
+.nav-links a:hover,
+.login-link:hover {
+    color: #a85d43;
+}
+
+.nav-button,
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #a85d43;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    background: #874832;
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.eyebrow {
+    color: #a85d43;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.12;
+    margin: 22px 0;
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.about-section h2 em {
+    color: #a85d43;
+    font-weight: 400;
+}
+
+.hero-content > p {
+    color: #777169;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 470px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.secondary-button {
+    font-size: 14px;
+    border-bottom: 1px solid #a85d43;
+    padding-bottom: 5px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #777169;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+.hero-note svg {
+    color: #78917c;
+}
+
+.hero-image {
+    position: relative;
+    height: 470px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 25px;
+    left: -30px;
+    background: #faf8f3;
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.image-label span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #a85d43;
+}
+
+.image-label strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* STATISTICS */
+
+.stats-section {
+    margin: 10px 7% 90px;
+    padding: 35px 0;
+    border-top: 1px solid #e5e0d6;
+    border-bottom: 1px solid #e5e0d6;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+
+.stats-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: #a85d43;
+}
+
+.stats-section p {
+    color: #777169;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* HOSTELS */
+
+.hostels-section {
+    padding: 40px 7% 90px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.section-heading > p {
+    max-width: 350px;
+    color: #777169;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hostel-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.hostel-card {
+    background: white;
+    border: 1px solid #eee9df;
+    overflow: hidden;
+}
+
+.hostel-card > img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.hostel-card-content {
+    padding: 22px;
+}
+
+.hostel-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8a8277;
+    font-size: 11px;
+}
+
+.hostel-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 12px 0 20px;
+}
+
+.hostel-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee9df;
+    padding-top: 15px;
+    font-size: 12px;
+}
+
+.hostel-card-bottom strong {
+    color: #a85d43;
+}
+
+.hostel-card-bottom a {
+    color: #a85d43;
+}
+
+.hostels-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #777169;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #eeeae0;
+    padding: 85px 7%;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.about-section > p {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    color: #777169;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #777169;
+}
+
+.footer .logo {
+    color: #24211e;
+    font-size: 18px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+    .hostel-preview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 15px;
+    }
+
+    .nav-button {
+        padding: 11px 13px;
+    }
+
+    .hero {
+        padding: 55px 5%;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .image-label {
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .stats-section {
+        margin: 10px 5% 60px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .hostels-section {
+        padding: 30px 5% 60px;
+    }
+
+    .hostel-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 65px 5%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
