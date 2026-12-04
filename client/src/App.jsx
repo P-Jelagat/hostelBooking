@@ -4,6 +4,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import HostelDetails from "./pages/HostelDetails";
+import Booking from "./pages/Booking";
 
 function App() {
     return (
@@ -14,6 +15,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                  <Route path="/dashboard" element={<Dashboard />} />
                  <Route path="/hostels/:id" element={<HostelDetails />} />
+                 <Route path="/booking" element={<Booking />} />
             </Routes>
         </BrowserRouter>
     );

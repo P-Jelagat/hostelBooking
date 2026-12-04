@@ -1,0 +1,283 @@
+.booking-page {
+    min-height: 100vh;
+    background: #faf8f3;
+    padding: 35px 7%;
+}
+
+.booking-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.booking-container {
+    max-width: 950px;
+    margin: 50px auto;
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.booking-label,
+.simulation-label {
+    color: #b56d4c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.booking-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin: 12px 0;
+}
+
+.booking-heading h1 em {
+    color: #b56d4c;
+}
+
+.booking-heading p,
+.booking-payment > p {
+    color: #777;
+    font-size: 14px;
+}
+
+.booking-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.booking-summary,
+.booking-payment {
+    padding: 40px;
+}
+
+.booking-summary {
+    background: #f2eee6;
+}
+
+.booking-summary h2,
+.booking-payment h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.booking-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ded8ce;
+    font-size: 14px;
+}
+
+.booking-detail span,
+.booking-total span {
+    color: #777;
+}
+
+.booking-total {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.booking-total strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #b56d4c;
+}
+
+.payment-icon {
+    width: 52px;
+    height: 52px;
+    background: #e9f2e8;
+    color: #4c8053;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+}
+
+.booking-payment label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 25px 0 10px;
+}
+
+.booking-payment input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+.booking-payment input:focus {
+    border-color: #b56d4c;
+}
+
+.payment-button,
+.payment-cancel,
+.payment-fail {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.payment-button {
+    background: #b56d4c;
+    color: white;
+}
+
+.payment-button:hover {
+    background: #9e593b;
+}
+
+.payment-cancel {
+    background: #f2eee6;
+    color: #555;
+}
+
+.payment-fail {
+    background: #fae9e6;
+    color: #a23e32;
+}
+
+.payment-button:disabled,
+.payment-cancel:disabled,
+.payment-fail:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.simulation-label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.payment-simulation h3 {
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.simulation-phone {
+    color: #777;
+}
+
+.simulation-instruction {
+    font-size: 13px;
+    color: #777;
+    margin: 25px 0 10px;
+}
+
+.payment-result {
+    margin-top: 25px;
+    color: #4c8053;
+}
+
+.payment-result p {
+    color: #666;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.booking-message {
+    color: #b04436;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.booking-disclaimer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.booking-error {
+    padding: 60px;
+    text-align: center;
+}
+
+.mpesa-prompt {
+    text-align: center;
+}
+
+.mpesa-logo {
+    background: #168b49;
+    color: white;
+    font-weight: 800;
+    font-size: 24px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.mpesa-prompt h2 {
+    margin: 15px 0;
+}
+
+.mpesa-prompt input {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 12px;
+    margin-top: 20px;
+}
+
+.mpesa-prompt small {
+    display: block;
+    color: #888;
+    margin-top: 18px;
+    font-size: 11px;
+}
+
+.payment-result {
+    text-align: center;
+    color: #39834d;
+}
+
+.payment-result h2 {
+    margin: 20px 0;
+}
+
+.payment-result p {
+    margin: 12px 0;
+}
+
+.booking-message {
+    color: #b04436;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .booking-card {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-heading h1 {
+        font-size: 36px;
+    }
+
+    .booking-summary,
+    .booking-payment {
+        padding: 28px;
+    }
+}
